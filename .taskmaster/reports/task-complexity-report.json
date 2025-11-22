@@ -1,0 +1,93 @@
+{
+	"meta": {
+		"generatedAt": "2025-11-22T03:13:47.398Z",
+		"tasksAnalyzed": 10,
+		"totalTasks": 10,
+		"analysisCount": 10,
+		"thresholdScore": 5,
+		"projectName": "Taskmaster",
+		"usedResearch": false
+	},
+	"complexityAnalysis": [
+		{
+			"taskId": 1,
+			"taskTitle": "Project Setup and Configuration",
+			"complexityScore": 3,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Break down project initialization into discrete setup steps: 1) Initialize Vite project with React-TS template, 2) Install and configure Tailwind CSS v4 with Vite plugin, 3) Install UI dependencies (class-variance-authority, clsx, tailwind-merge, Radix UI slot, lucide-react, date-fns), 4) Configure TypeScript path aliases in both vite.config.ts and tsconfig.json, 5) Set up project directory structure (src/components/ui/, src/lib/, src/types/, src/utils/, src/data/) and create cn() utility function",
+			"reasoning": "Standard project initialization with well-documented tools. The task is straightforward but requires multiple configuration steps. Tailwind v4 with Vite is relatively new but well-documented. Most complexity comes from ensuring all configurations align correctly (path aliases in both Vite and TypeScript configs). Breaking into 5 subtasks allows systematic verification at each step."
+		},
+		{
+			"taskId": 2,
+			"taskTitle": "Create TypeScript Data Models and Mock Data",
+			"complexityScore": 2,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Divide data modeling into: 1) Define core TypeScript types and interfaces in src/types/subscription.ts (Periodicidade, Status, Categoria enums/types, Compartilhamento, Lembretes, and Assinatura interfaces), 2) Create comprehensive mock data in src/data/mockSubscriptions.ts with diverse examples covering all periodicities, categories, and edge cases (shared subscriptions, different reminder settings), 3) Create src/types/config.ts for application configuration types and validate all type definitions compile without errors",
+			"reasoning": "Low complexity task involving type definitions and static data. The PRD provides clear data model specifications. Main work is transcribing requirements into TypeScript interfaces and creating realistic mock data. No complex logic or external dependencies. Three subtasks separate interface definitions, mock data creation, and validation."
+		},
+		{
+			"taskId": 3,
+			"taskTitle": "Implement localStorage Persistence Layer",
+			"complexityScore": 4,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Structure the persistence layer implementation as: 1) Create src/lib/storage.ts with core CRUD operations (getSubscriptions, saveSubscriptions, addSubscription, updateSubscription, deleteSubscription), 2) Implement export/import functionality (exportData, importData with JSON validation, loadMockData, clearAll), 3) Create src/hooks/useSubscriptions.ts React hook for state management with automatic refresh mechanism, 4) Add error handling for localStorage quota exceeded, JSON parse errors, and implement data migration strategy for future schema changes",
+			"reasoning": "Moderate complexity due to localStorage limitations and edge cases. While the basic CRUD operations are straightforward, robust error handling is essential (quota limits, corrupted data, invalid JSON). The task requires careful consideration of data consistency and user experience during import/export. Breaking into 4 subtasks separates core operations, import/export, React integration, and error handling."
+		},
+		{
+			"taskId": 4,
+			"taskTitle": "Build shadcn/ui Component Library",
+			"complexityScore": 5,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Organize component library creation into component groups: 1) Install all required Radix UI primitives and verify compatibility, 2) Create foundational components (Button with CVA variants for default/destructive/outline/ghost and size variants, Input with proper forwarding, Label), 3) Build layout components (Card with Header/Content/Footer composition, Separator, Badge), 4) Implement Radix-based Dialog components with proper portal and overlay handling, 5) Create Select and Tabs components with full Radix UI integration, 6) Add comprehensive TypeScript types, test accessibility features, and verify asChild polymorphism works across all components",
+			"reasoning": "Moderate-high complexity requiring understanding of CVA, Radix UI primitives, and shadcn/ui patterns. While each individual component is well-documented, creating 9+ components with proper TypeScript typing, variant handling, and accessibility requires systematic implementation. The asChild pattern and Slot component add complexity. Radix UI components need careful configuration. Six subtasks group by component complexity and dependencies."
+		},
+		{
+			"taskId": 5,
+			"taskTitle": "Create Onboarding Flow and Initial Setup",
+			"complexityScore": 3,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Structure onboarding implementation as: 1) Create multi-step tutorial component in src/components/Onboarding.tsx with state management for step progression (welcome, features overview, reminder explanation), 2) Implement data initialization screen with two paths (load mock data vs start fresh) and proper handlers for each, 3) Create src/hooks/useOnboarding.ts hook to manage onboarding completion state in localStorage with proper initialization logic, 4) Integrate onboarding flow into App.tsx with conditional rendering and ensure onboarding only shows on first visit, with option to reset for testing",
+			"reasoning": "Moderate complexity involving multi-step UI flow and state persistence. The logic is straightforward but requires careful UX considerations (step navigation, clear CTAs, proper localStorage flag management). Integration with mock data loading and App.tsx conditional rendering adds some complexity. Four subtasks separate tutorial UI, data initialization, state management, and app integration."
+		},
+		{
+			"taskId": 6,
+			"taskTitle": "Build Subscription CRUD Components",
+			"complexityScore": 7,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Break down CRUD components into: 1) Create src/components/SubscriptionForm.tsx with complete form fields (nome, valor, dataCobranca, periodicidade, categoria, metodoPagamento, notasObservacoes, compartilhamento fields, lembretes configuration) and controlled input state management, 2) Implement form validation (required fields, numeric validation for valor, date validation, shared cost calculation) and error display, 3) Add create vs edit mode detection and proper data hydration for editing existing subscriptions, 4) Create src/components/SubscriptionCard.tsx for displaying individual subscriptions with all key information and action buttons, 5) Build src/components/SubscriptionList.tsx with filtering by status/category, sorting options, and integration with SubscriptionForm dialog, 6) Create src/components/DeleteConfirmDialog.tsx with proper confirmation flow and immediate UI updates after all CRUD operations",
+			"reasoning": "High complexity due to comprehensive form handling, validation, and state synchronization. The form has many fields including complex ones (shared subscriptions, reminders). Proper validation, error handling, and UX (loading states, success feedback) are essential. The list view needs filtering and sorting. CRUD operations must immediately reflect in UI. Six subtasks separate form structure, validation, edit mode, card display, list view, and deletion."
+		},
+		{
+			"taskId": 7,
+			"taskTitle": "Build Dashboard with Financial Overview",
+			"complexityScore": 6,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Organize dashboard implementation into: 1) Create src/lib/calculations.ts with core financial functions (calculateMonthlyTotal handling all periodicities and shared subscriptions, convertToMonthly multiplier logic), 2) Implement category breakdown calculation (calculateByCategory aggregating by categoria with proper monthly conversion), 3) Build upcoming renewals logic (getUpcomingRenewals with date parsing, filtering by active status, date range filtering for next 30 days, and proper sorting), 4) Create src/components/Dashboard.tsx layout with summary cards (total monthly spend, active subscriptions count, upcoming renewals preview with dates), 5) Implement category breakdown visualization (simple chart or visual breakdown) and ensure all calculations update reactively when subscription data changes",
+			"reasoning": "Moderate-high complexity involving financial calculations, date handling, and data aggregation. The calculation logic for different periodicities (mensal, trimestral, semestral, anual) and shared subscriptions requires careful implementation. Date parsing with date-fns for upcoming renewals adds complexity. Category breakdown and chart visualization require data transformation. Five subtasks separate core calculations, category logic, date-based filtering, UI layout, and visualization."
+		},
+		{
+			"taskId": 8,
+			"taskTitle": "Implement Web Notifications System",
+			"complexityScore": 5,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Structure notifications implementation as: 1) Create src/lib/notifications.ts with permission handling (requestNotificationPermission with browser support detection and permission state checking), 2) Implement sendNotification helper and scheduleRenewalNotification logic (date calculations using date-fns, check against lembretes.antecedencia, filter by active status and reminder enabled), 3) Create src/hooks/useNotifications.ts to check for pending notifications on app load and when subscription data changes, 4) Build src/components/NotificationSettings.tsx for per-subscription notification configuration (toggle, antecedencia days input), 5) Add clear UI feedback about notification permission status, browser support limitations, and educate users that notifications only work when app is open in browser",
+			"reasoning": "Moderate complexity due to browser API limitations and UX challenges. The Web Notifications API itself is straightforward, but the PRD's architectural limitation (only works when app is open) requires clear user communication. Permission handling, browser compatibility detection, and graceful degradation add complexity. Date-based notification scheduling logic with lembretes.antecedencia requires careful implementation. Five subtasks separate permission handling, scheduling logic, React integration, settings UI, and user education."
+		},
+		{
+			"taskId": 9,
+			"taskTitle": "Create Export/Import Data Feature",
+			"complexityScore": 4,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Divide export/import feature into: 1) Create src/components/DataManagement.tsx with export functionality (trigger storage.exportData, create Blob, generate download link with timestamped filename, handle browser download), 2) Implement import functionality (file input handling, FileReader for JSON parsing, validation before calling storage.importData, user confirmation before overwriting data), 3) Add comprehensive error handling and user feedback (invalid JSON format errors, success messages, warnings about data overwrite), 4) Create src/components/LocalStorageWarning.tsx prominent banner component and integrate into main layout to remind users about local-only storage and importance of regular backups",
+			"reasoning": "Moderate complexity involving file system interactions and data validation. The core export/import logic in storage.ts (from Task 3) is already defined. Main complexity is in UI implementation (file download triggers, file input handling, FileReader API) and error handling (invalid JSON, user confirmation). The warning banner is simple but important for UX. Four subtasks separate export UI, import UI with validation, error handling, and warning banner."
+		},
+		{
+			"taskId": 10,
+			"taskTitle": "Build Main Layout and Navigation",
+			"complexityScore": 6,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Structure main layout implementation as: 1) Install react-router-dom if client-side routing is needed (or use simple tab-based navigation with Radix Tabs), 2) Create src/App.tsx application shell with header, localStorage warning banner, and main content area with responsive container, 3) Implement tab-based navigation using Radix Tabs (Dashboard, Assinaturas, Configurações tabs) with proper TabsContent for each section, 4) Integrate all major components (Onboarding with useOnboarding hook, Dashboard, SubscriptionList, DataManagement) with proper conditional rendering, 5) Add useNotifications hook to App.tsx for global notification checking, 6) Test responsive layout across mobile (320px+), tablet (768px+), and desktop (1024px+) breakpoints, configure deployment (vercel.json or netlify.toml), and verify production build works correctly",
+			"reasoning": "Moderate-high complexity as the integration layer bringing all features together. Requires careful orchestration of multiple components, hooks, and navigation. Responsive design across breakpoints needs testing. The conditional onboarding flow adds complexity. Deployment configuration varies by platform. This is where all previous work comes together, so integration bugs may surface. Six subtasks separate routing decision, app shell, navigation, component integration, notification integration, and deployment."
+		}
+	]
+}
